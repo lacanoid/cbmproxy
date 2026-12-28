@@ -13,6 +13,7 @@ being designed and has priority. Nothing in it is made for one computer: others 
 | --- | --- |
 | [FORMAT.md](FORMAT.md) | requests and answers, byte by byte: for writing a browser |
 | [DESIGN.md](DESIGN.md) | how it works, what comes next, what is still to be decided |
+| [WWW64.md](WWW64.md) | a note to the C64 browser's project: what is there, what is to settle |
 
 ## Starting it
 
