@@ -1,0 +1,24 @@
+; Settings for wwwproxy. Copy to wwwproxy.ini beside the program and take the ; away
+; from what you change. What is shown is what holds without it.
+
+[proxy]
+; who can reach it: 127.0.0.1 this computer only, 0.0.0.0 the others at home, too
+;listen = 127.0.0.1
+;port = 8064
+
+; only these computers are answered, addresses or networks. Without it: all at home
+;clients = 192.168.1.64, 192.168.1.128
+
+; names of this computer, if it is called by one with a dot that ends other
+; than in .local .lan .home .internal
+;names = proxy.example.net
+
+; inside the home nothing is fetched, but for these. With :port only that port
+;allow = 192.168.1.1, nas.local:5000
+
+; ports of the web that are fetched from
+;ports = 80, 443
+
+; the longest page, and the longest wait for one
+;megabytes = 4
+;seconds = 20

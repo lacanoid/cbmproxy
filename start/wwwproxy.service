@@ -1,0 +1,22 @@
+# Linux with systemd: starts wwwproxy with the computer. The program is in /opt/wwwproxy
+# and wwwproxy.ini there says listen = 0.0.0.0
+#
+#   sudo cp start/wwwproxy.service /etc/systemd/system/
+#   sudo systemctl enable --now wwwproxy
+[Unit]
+Description=Web pages for small computers
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+ExecStart=/usr/bin/python3 /opt/wwwproxy/wwwproxy.py
+Restart=on-failure
+DynamicUser=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+NoNewPrivileges=yes
+MemoryMax=2G
+
+[Install]
+WantedBy=multi-user.target
