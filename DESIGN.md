@@ -76,6 +76,28 @@ Built in 0.2; a test for each (`Safety` and `Callers` in `test_wwwproxy.py`).
 - Looking up a name has no time limit but the system's own.
 - An address in `allow` is open to every page's links, as that is what it says.
 
+## Custom characters (planned)
+
+A page has characters that no 8-bit set holds, all of Greek and Cyrillic in an ASCII page among them. The
+proxy has room for fonts, the computer only for some glyphs: so **the proxy sends the 8 bytes of each glyph that
+is needed**, and the text names it by a number. Both encoders take them from one part of the proxy: *character to 8 x 8 glyph*.
+
+- **Door 2**: as WWW64 has it: a cache of 128 glyphs on the C64, the proxy keeps the same list, a glyph is sent once.
+- **Door 1** has no session, so **each screen brings its own**. The request says how many the computer can show
+  (`g=63`); without it nothing changes. Both codes are ones that WWW1's rules skip already:
+
+  | Code | Then | |
+  | --- | --- | --- |
+  | 10 | length, then 9 bytes each: number, glyph | glyphs, before a screen's first row; at most 28 a code |
+  | 05 | number | one cell with that glyph |
+
+  The numbers are given for the whole page, the most frequent characters first, so a client may keep glyphs from
+  screen to screen. What has no number becomes the nearest character, as now.
+- **On the C128** (TWWW, colour mode) the VDC has places kept for programs, 60-7F and E0-FE of the second set: 63 glyphs. More:
+  the first set's 80-FF, borrowed and put back at the end.
+- **Fonts**: 8 x 8, their licences checked first (Unscii is one to look at). A computer that has its own shape for a
+  letter keeps to its character set; glyphs are for the rest.
+
 ## Video
 
 [KINO](#one-proxy-for-several-computers) is a format for streaming video to the C64 and C128, designed
@@ -100,12 +122,12 @@ in a project of its own (its KINO.md, draft 6, not published yet). It fits door 
 | Step | What |
 | --- | --- |
 | **1** | [safety](#safety): **built**. Publish it as 0.2 |
-| **2** | **show it to WWW64's project** and settle what is open between the two: the encoder's bytes, the frame's length, the letters, which parts of its design the proxy has already |
+| **2** | **show it to WWW64's project** and settle what is open between the two: the encoder's bytes, [custom characters](#custom-characters-planned), the frame's length, the letters, which parts of its design the proxy has already |
 | **3** | **door 2**: frames, sessions, `H G L S R`, WWW64's encoder, 38 columns. The program becomes parts in files of their own as this needs it. A test client on the computer, then the C64's transport in VICE, then a real Ultimate |
 | **4** | the rest WWW64 has planned: find (`/`), a link's address (`U`), the article alone or all of the page, forms (`F`) with check boxes and lists |
 | **5** | cookies in a session. TWWW gets check boxes, lists and cookies too, by additions that WWW1's rules allow |
 | **6** | plain files through the proxy (`any address to bytes`), for downloads |
-| **7** | characters: the glyphs a page needs, sent to the C64; pictures; packing if measurements ask for it |
+| **7** | [custom characters](#custom-characters-planned), both doors; pictures; packing if measurements ask for it |
 | **8** | video, when KINO's encoder and player work from a file |
 
 ## Decisions to take
