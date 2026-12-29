@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""wwwproxy.py: web pages for small computers (FORMAT.md). Needs only Python 3.
+"""cbmproxy.py: web pages for small computers (FORMAT.md). Needs only Python 3.
 
-  wwwproxy.py [--listen ADDRESS] [--port 8064] [--config FILE]
+  cbmproxy.py [--listen ADDRESS] [--port 8064] [--config FILE]
 
 It listens on this computer only; --listen 0.0.0.0 lets the others at home in.
-Settings: wwwproxy.ini beside it (wwwproxy.ini.example). Safety: DESIGN.md."""
+Settings: cbmproxy.ini beside it (cbmproxy.ini.example). Safety: DESIGN.md."""
 import argparse
 import collections
 import configparser
@@ -37,7 +37,7 @@ BUSY = 16                       # requests at once
 
 
 class Settings:
-    """what wwwproxy.ini and the command line can change"""
+    """what cbmproxy.ini and the command line can change"""
     def __init__(self):
         self.listen, self.port = "127.0.0.1", 8064
         self.clients = [ipaddress.ip_network(x) for x in (
@@ -1068,7 +1068,7 @@ def fetch(url, w, h, charset, form=None):
     page = Page(url, w, h, charset)
     try:
         req = urllib.request.Request(urllib.parse.urldefrag(tidy(url))[0], data=form, headers={
-            "User-Agent": "Mozilla/5.0 (compatible; wwwproxy/%s; text)" % VERSION, "Accept-Encoding": "gzip, deflate",
+            "User-Agent": "Mozilla/5.0 (compatible; cbmproxy/%s; text)" % VERSION, "Accept-Encoding": "gzip, deflate",
             "Accept": "text/html,text/plain;q=0.9,*/*;q=0.5", "Accept-Language": "en,*;q=0.5"})
         r, kind, data, cut = load(req, page)
         page.url = page.base = r.geturl()
@@ -1244,11 +1244,11 @@ def known(host):
 
 class Handler(http.server.BaseHTTPRequestHandler):
     timeout = 60                                # of silence from the old computer
-    server_version, sys_version = "wwwproxy/" + VERSION, ""
+    server_version, sys_version = "cbmproxy/" + VERSION, ""
 
     def do_GET(self):
         if not known(self.headers.get("Host", "")):
-            return self.reply(403, b"Not under this name: names= in wwwproxy.ini\r\n")
+            return self.reply(403, b"Not under this name: names= in cbmproxy.ini\r\n")
         if self.headers.get("Sec-Fetch-Site", "") == "cross-site":
             return self.reply(403, b"Not for other web pages\r\n")
         try:
@@ -1288,7 +1288,7 @@ class Server(http.server.ThreadingHTTPServer):
             return True
         if a not in self.told and len(self.told) < 100:
             self.told.add(a)
-            print("not answered: %s (clients= in wwwproxy.ini)" % a, file=sys.stderr, flush=True)
+            print("not answered: %s (clients= in cbmproxy.ini)" % a, file=sys.stderr, flush=True)
         return False
 
     def process_request(self, request, address):
@@ -1314,11 +1314,11 @@ class Server(http.server.ThreadingHTTPServer):
 def main():
     if sys.argv[1:] == ["--lay-out"]:
         return lay_out_child()
-    beside = os.path.join(os.path.dirname(os.path.abspath(__file__)), "wwwproxy.ini")
+    beside = os.path.join(os.path.dirname(os.path.abspath(__file__)), "cbmproxy.ini")
     ap = argparse.ArgumentParser(description="web pages for small computers")
     ap.add_argument("--listen", metavar="ADDRESS", help="0.0.0.0: for the others at home, too")
     ap.add_argument("--port", type=int)
-    ap.add_argument("--config", metavar="FILE", help="settings (wwwproxy.ini beside the program)")
+    ap.add_argument("--config", metavar="FILE", help="settings (cbmproxy.ini beside the program)")
     a = ap.parse_args()
     try:
         if a.config or os.path.exists(beside):
@@ -1330,7 +1330,7 @@ def main():
         s = Server((a.listen or SET.listen, a.port or SET.port), Handler)
     except OSError as e:
         ap.exit(1, "cannot listen on %s port %d: %s\n" % (a.listen or SET.listen, a.port or SET.port, e))
-    print("wwwproxy %s: http://%s:%d/" % (VERSION, a.listen or SET.listen, a.port or SET.port), flush=True)
+    print("cbmproxy %s: http://%s:%d/" % (VERSION, a.listen or SET.listen, a.port or SET.port), flush=True)
     try:
         s.serve_forever()
     except KeyboardInterrupt:

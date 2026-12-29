@@ -1,4 +1,4 @@
-# wwwproxy: how it works, and what comes next
+# cbmproxy: how it works, and what comes next
 
 What is **built** is marked so; the rest is planned. The [decisions](#decisions-to-take)
 are the user's to take.
@@ -35,7 +35,7 @@ WWW64, KINO --TCP, port 6465-->  door 2 /                                     \ 
 
 ## Inside (built)
 
-| Part | In `wwwproxy.py` | |
+| Part | In `cbmproxy.py` | |
 | --- | --- | --- |
 | characters | `Charset` | Unicode to a set, or to the nearest that it has |
 | tree | `Tree`, `Node` | HTML as people write it: missing ends are put in, scripts and styles dropped |
@@ -53,7 +53,7 @@ WWW64, KINO --TCP, port 6465-->  door 2 /                                     \ 
 
 ## Safety
 
-Built in 0.2; a test for each (`Safety` and `Callers` in `test_wwwproxy.py`).
+Built in 0.2; a test for each (`Safety` and `Callers` in `test_cbmproxy.py`).
 
 - **Nothing inside the home** (`connect`, `inside`): this computer, private, link-local, multicast and reserved
   addresses, IPv4 and IPv6, also IPv4 wrapped in IPv6. This computer's own internet addresses too, and for
@@ -134,7 +134,7 @@ in a project of its own (its KINO.md, draft 6, not published yet). It fits door 
 
 | | Question | Recommended |
 | --- | --- | --- |
-| 1 | Where it is published | **a repository of its own**, `lacanoid/wwwproxy`: three projects use it |
+| 1 | Where it is published | **a repository of its own**, `lacanoid/cbmproxy`: three projects use it |
 | 2 | Licence | **MIT**, as New CP/M's |
 | 3 | Is it published before the guard is built | no: it is built now |
 | 4 | Pages inside the home (router, NAS) | **refused**; single addresses can be allowed in the settings |
@@ -153,3 +153,12 @@ in a project of its own (its KINO.md, draft 6, not published yet). It fits door 
 - The speed of a real WiC64 and of the Ultimate's network. TWWW was only tried in VICE.
 - Whether DuckDuckGo's plain page goes on answering a program that is not a browser.
 - Whether video through the Ultimate's network is fast enough: NETSPEED (sonido64) will tell.
+
+## Screens that pictures could be made for
+
+Not built; for when pages or video bring pictures. What each machine can show, in short; the whole tables are with those who own them.
+
+| Machine | Good for pictures | More |
+| --- | --- | --- |
+| C128, 80 columns (VDC) | 640 x 200 or 320 x 200, two of 16 colours in each cell; 160 x 100 with any colour anywhere | [VDC modes, numbered](https://github.com/lacanoid/c128cpm22/blob/main/docs/VDCMODES.md) |
+| C64, C128 (VIC) | WWW64's and KINO's own modes | those projects |

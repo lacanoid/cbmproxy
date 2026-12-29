@@ -1,6 +1,6 @@
 # For WWW64: the proxy you need is half built
 
-A note to the [WWW64](https://github.com/lacanoid/sonido64/blob/main/docs/WWW64.md) project, 2026-12-28. **wwwproxy** began for a browser on
+A note to the [WWW64](https://github.com/lacanoid/sonido64/blob/main/docs/WWW64.md) project, 2026-12-28. **cbmproxy** began for a browser on
 CP/M (TWWW) and is meant to serve WWW64 as well, and WWW64 first: the user expects it to have more users.
 It has HTTP for TWWW now; WWW64's door, TCP with your frames, is not built. **Before it is, the points below need an answer.**
 Each has a recommendation; "as recommended" is enough of an answer.
@@ -75,6 +75,6 @@ Your plan has language halves and a glyph cache. **Recommended: the cache first,
 ## Then
 
 With answers to 1-9 and the two gaps I build the TCP door and a small client in Python that checks every byte it gets. The C64's side can be
-written against it at the same time: `python3 wwwproxy.py` on port 6465, no Ultimate needed for the monitor transport.
+written against it at the same time: `python3 cbmproxy.py` on port 6465, no Ultimate needed for the monitor transport.
 
 **Only you can find out**: NETSPEED's figures on the user's U64. They decide the size of a read and whether packing is worth anything.

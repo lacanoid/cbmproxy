@@ -1,4 +1,4 @@
-"""wwwproxy: the answers read back as FORMAT.md says, against the rows they were made from."""
+"""cbmproxy: the answers read back as FORMAT.md says, against the rows they were made from."""
 import gzip
 import http.client
 import http.server
@@ -15,7 +15,7 @@ import urllib.request
 import zlib
 from unittest import mock
 
-import wwwproxy as P
+import cbmproxy as P
 
 
 def unpack(b):
@@ -434,7 +434,7 @@ class Safety(unittest.TestCase):
                 P.Settings().read("[proxy]\n" + bad)
         with self.assertRaises(ValueError):
             P.Settings().read("[web]\nport=1")
-        with open(os.path.join(os.path.dirname(os.path.abspath(P.__file__)), "wwwproxy.ini.example"), encoding="utf-8") as f:
+        with open(os.path.join(os.path.dirname(os.path.abspath(P.__file__)), "cbmproxy.ini.example"), encoding="utf-8") as f:
             text = f.read()
         s, plain = P.Settings(), P.Settings()
         s.read(text)

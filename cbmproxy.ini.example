@@ -1,4 +1,4 @@
-; Settings for wwwproxy. Copy to wwwproxy.ini beside the program and take the ; away
+; Settings for cbmproxy. Copy to cbmproxy.ini beside the program and take the ; away
 ; from what you change. What is shown is what holds without it.
 
 [proxy]

@@ -1,4 +1,4 @@
-# wwwproxy
+# cbmproxy
 
 Today's web on small computers. It runs on a computer at home, fetches a web page,
 lays it out for a screen of so many columns and rows, and sends rows of characters
@@ -19,9 +19,9 @@ being designed and has priority. Nothing in it is made for one computer: others 
 
 It needs Python 3.7 or later and nothing else.
 
-    python3 wwwproxy.py                     for this computer only (an emulator)
-    python3 wwwproxy.py --listen 0.0.0.0    for the others at home, too
-    python3 wwwproxy.py --port 8080         another port (8064 without it)
+    python3 cbmproxy.py                     for this computer only (an emulator)
+    python3 cbmproxy.py --listen 0.0.0.0    for the others at home, too
+    python3 cbmproxy.py --port 8080         another port (8064 without it)
 
 Ctrl-C stops it.
 
@@ -66,17 +66,17 @@ How, and what is not covered: [DESIGN.md](DESIGN.md#safety).
 
 ## Settings
 
-Copy `wwwproxy.ini.example` to `wwwproxy.ini`; all of it is explained there: who is answered,
+Copy `cbmproxy.ini.example` to `cbmproxy.ini`; all of it is explained there: who is answered,
 exceptions inside the home, ports, limits. The command line goes before the file.
 
-To start it with the computer: `start/wwwproxy.service` (Linux) or `start/wwwproxy.plist` (macOS).
+To start it with the computer: `start/cbmproxy.service` (Linux) or `start/cbmproxy.plist` (macOS).
 
 ## Tests
 
     python3 -m unittest
 
 They need no network. Among them are random broken pages that are read back by a small
-decoder written from FORMAT.md; it is also an example for a browser (`test_wwwproxy.py`).
+decoder written from FORMAT.md; it is also an example for a browser (`test_cbmproxy.py`).
 
 ## Licence
 

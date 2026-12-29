@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- The proxy was called wwwproxy until now: it is **cbmproxy**, the program, its settings file
+  (rename yours to `cbmproxy.ini`) and the repository.
+
 ## 0.2 (2026-12-28)
 
 - **Nothing inside the home is fetched**: names are looked up once, each address is checked,
@@ -9,7 +14,7 @@
   requests at once. Of a longer page the beginning is shown.
 - **A page is laid out in a process of its own** that is stopped after 12 seconds: pages made to be
   slow no longer block the proxy.
-- `wwwproxy.ini` for settings.
+- `cbmproxy.ini` for settings.
 - Fixed: a page whose main part was empty opened behind its end.
 - MIT licence; files to start it with the computer (`start/`).
 

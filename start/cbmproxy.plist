@@ -1,16 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
-<!-- macOS: starts wwwproxy when you log in. Put the right paths in, then
+<!-- macOS: starts cbmproxy when you log in. Put the right paths in, then
 
-       cp start/wwwproxy.plist ~/Library/LaunchAgents/
-       launchctl load ~/Library/LaunchAgents/wwwproxy.plist -->
+       cp start/cbmproxy.plist ~/Library/LaunchAgents/
+       launchctl load ~/Library/LaunchAgents/cbmproxy.plist -->
 <plist version="1.0">
 <dict>
-  <key>Label</key><string>wwwproxy</string>
+  <key>Label</key><string>cbmproxy</string>
   <key>ProgramArguments</key>
   <array>
     <string>/usr/bin/python3</string>
-    <string>/PATH/TO/wwwproxy/wwwproxy.py</string>
+    <string>/PATH/TO/cbmproxy/cbmproxy.py</string>
   </array>
   <key>RunAtLoad</key><true/>
   <key>KeepAlive</key><true/>

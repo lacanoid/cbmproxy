@@ -142,7 +142,7 @@ with the field filled in.
   ask for the address again.
 - A request that follows a link takes as long as the web site does; the proxy gives up after
   20 seconds, and may need 12 more to lay a heavy page out.
-- `test_wwwproxy.py` has a decoder in some 40 lines.
+- `test_cbmproxy.py` has a decoder in some 40 lines.
 
 ## Rules for later versions
 
